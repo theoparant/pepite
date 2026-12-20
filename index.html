@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pépite">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Pépite — un livre utile par jour</title>
+<style>
+:root{
+  --fond:#f4efe6; --papier:#fffdf8; --encre:#1f1b16; --doux:#6f665b; --trait:#e3dbcd;
+  --accent:#c2552b; --ok:#3f7d4e; --ko:#b23b2e;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:#e9e2d5;color:var(--encre);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{max-width:440px;margin:0 auto;height:100dvh;overflow:hidden;background:var(--fond);position:relative;display:flex;flex-direction:column}
+@media(min-width:500px){.app{margin:24px auto;height:calc(100dvh - 48px);max-height:900px;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(60,40,20,.18)}}
+main{flex:1;overflow-y:auto;padding:20px 18px 100px}
+h1{font-size:30px;letter-spacing:-.02em;font-weight:700}
+h2{font-size:19px;letter-spacing:-.01em;font-weight:650;margin:28px 0 12px}
+.sous{color:var(--doux);font-size:14px;margin-top:4px}
+.haut{display:flex;justify-content:space-between;align-items:flex-start}
+.serie{background:var(--papier);border:1px solid var(--trait);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+
+/* couverture typographique */
+.couv{width:84px;height:124px;border-radius:4px 8px 8px 4px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 4px 0 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.18);overflow:hidden}
+.couv b{font-size:12.5px;line-height:1.05;hyphens:auto;-webkit-hyphens:auto;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.couv i{font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.couv.grande{width:110px;height:162px;padding:13px 11px}
+.couv.grande b{font-size:16px}
+.couv.grande i{font-size:10px}
+
+/* carte du jour */
+.jour{border-radius:24px;padding:20px;margin-top:20px;position:relative}
+.jour .etiq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:600}
+.jour .ligne{display:flex;gap:16px;align-items:flex-end;margin:14px 0 16px}
+.jour h3{font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:650}
+.jour .aut{opacity:.75;font-size:14px;margin-top:6px}
+.jour p{font-size:16px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:14px 20px;font-weight:650;font-size:16px;width:100%;margin-top:18px}
+.btn.plein{background:var(--encre);color:#fff}
+.btn.clair{background:rgba(255,255,255,.9);color:var(--encre)}
+.btn.contour{border:1.5px solid var(--trait);background:var(--papier)}
+
+/* filtres */
+.puces{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.puces::-webkit-scrollbar{display:none}
+.puce{border:1.5px solid var(--trait);border-radius:99px;padding:7px 14px;font-size:14px;white-space:nowrap;background:var(--papier)}
+.puce.on{background:var(--encre);color:#fff;border-color:var(--encre)}
+
+/* fil */
+.fil{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.item{display:flex;gap:14px;align-items:center;background:var(--papier);border:1px solid var(--trait);border-radius:var(--r);padding:12px;text-align:left;width:100%}
+.item .couv{width:56px;height:82px;padding:6px 5px}
+.item .couv b{font-size:7.5px}
+.item .couv i{font-size:6px}
+.item h4{font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
+.item .meta{font-size:13px;color:var(--doux);margin-top:3px}
+.item .idee{font-size:13.5px;margin-top:6px;line-height:1.35;color:#3d362e}
+.badge{display:inline-block;font-size:11px;font-weight:650;padding:2px 8px;border-radius:99px;background:#efe7d8;color:#6b5a40;margin-top:6px}
+.badge.lu{background:#e2efe4;color:var(--ok)}
+
+/* barre d'onglets */
+nav.onglets{position:absolute;bottom:0;left:0;right:0;display:flex;background:rgba(255,253,248,.94);backdrop-filter:blur(12px);border-top:1px solid var(--trait);padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+nav.onglets button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#9a8f80;padding:4px 0}
+nav.onglets button.on{color:var(--encre)}
+nav.onglets svg{width:24px;height:24px}
+.pastille{background:var(--accent);color:#fff;border-radius:99px;font-size:10px;padding:0 5px;margin-left:2px}
+
+/* lecteur de leçon (plein écran) */
+.lecteur{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;animation:monte .28s ease}
+@keyframes monte{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.lecteur .barre{display:flex;align-items:center;gap:12px;padding:18px 18px 8px}
+.progres{flex:1;height:6px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden}
+.progres div{height:100%;background:currentColor;border-radius:99px;transition:width .3s}
+.fermer{width:34px;height:34px;border-radius:99px;background:rgba(0,0,0,.08);font-size:18px;display:flex;align-items:center;justify-content:center}
+.lecteur .corps{flex:1;overflow-y:auto;padding:16px 24px 24px;display:flex;flex-direction:column}
+.lecteur .bas{padding:12px 24px calc(22px + env(safe-area-inset-bottom))}
+.lecteur .num{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-weight:650}
+.lecteur h2{font-size:28px;line-height:1.12;margin:12px 0 16px;letter-spacing:-.02em}
+.lecteur .texte{font-size:18px;line-height:1.55}
+.lecteur .exemple{margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.55);font-size:15.5px;line-height:1.45}
+.lecteur.sombre .exemple{background:rgba(255,255,255,.1)}
+.lecteur .exemple b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.lecteur.sombre .btn.plein{background:#fff;color:#1f1b16}
+.lecteur.sombre .progres{background:rgba(255,255,255,.2)}
+.lecteur.sombre .fermer{background:rgba(255,255,255,.14)}
+.apparait{animation:apparait .35s ease}
+@keyframes apparait{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+/* quiz */
+.choix{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.choix button{text-align:left;padding:15px 16px;border-radius:14px;background:rgba(255,255,255,.6);border:2px solid transparent;font-size:16px;line-height:1.35}
+.lecteur.sombre .choix button{background:rgba(255,255,255,.1)}
+.choix button.bon{border-color:var(--ok);background:#e2efe4;color:#1f3d27}
+.choix button.faux{border-color:var(--ko);background:#f6e1dd;color:#5c1d16}
+.explic{margin-top:14px;font-size:15px;line-height:1.45;opacity:.9}
+
+/* actions */
+.coche{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.1);font-size:16.5px;line-height:1.4;width:100%}
+.lecteur.sombre .coche{border-color:rgba(255,255,255,.15)}
+.case{width:24px;height:24px;border-radius:7px;border:2px solid currentColor;flex-shrink:0;opacity:.6;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.coche.fait .case{background:currentColor;opacity:1}
+.coche.fait .case::after{content:"✓";color:var(--papier);mix-blend-mode:normal}
+.lecteur.sombre .coche.fait .case::after{color:#1f1b16}
+.coche.fait span{text-decoration:line-through;opacity:.6}
+
+/* cartes de révision */
+.carte-rev{perspective:1000px;height:300px;margin-top:16px}
+.carte-rev .in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.carte-rev.tourne .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;font-size:20px;line-height:1.4;font-weight:550}
+.face small{position:absolute;top:18px;left:24px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;font-weight:650}
+.face.dos{transform:rotateY(180deg);font-size:17px;font-weight:450}
+.deux{display:flex;gap:10px}
+.deux .btn{margin-top:14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--papier);border:1px solid var(--trait);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--doux)}
+.vide{background:var(--papier);border:1px dashed var(--trait);border-radius:var(--r);padding:22px;text-align:center;color:var(--doux);line-height:1.45;margin-top:14px}
+.jeu-carte{display:flex;gap:14px;align-items:center;background:var(--papier);border:1px solid var(--trait);border-radius:var(--r);padding:16px;width:100%;text-align:left;margin-top:12px}
+.jeu-carte .ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.fin-ico{font-size:64px;margin:auto 0 10px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--encre);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:40;animation:monte .25s ease}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main id="vue"></main>
+  <nav class="onglets" id="onglets"></nav>
+</div>
+
+<div id="verrou" style="position:fixed;inset:0;z-index:99;background:#1d1830;color:#f4efe6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:-apple-system,system-ui,sans-serif;padding:24px;text-align:center">
+<img src="icone-192.png" width="88" height="88" style="border-radius:20px" alt="">
+<div style="font-size:22px;font-weight:700">Pépite</div>
+<div style="opacity:.7;font-size:14px">Entre ton code d'accès</div>
+<input id="v-code" type="password" autocomplete="current-password" autocapitalize="none" style="font-size:18px;padding:12px 14px;border-radius:12px;border:0;width:220px;text-align:center">
+<button id="v-ok" style="font-size:16px;padding:12px 28px;border-radius:12px;border:0;background:#f3c64a;color:#1d1830;font-weight:700">Ouvrir</button>
+<div id="v-msg" style="font-size:13px;color:#ff9a8a;min-height:18px"></div></div>
+<script>
+(async()=>{
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const pack=await fetch("contenu.json").then(r=>r.json());
+async function ouvrir(code){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const cle=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b(pack.sel),iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const t=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(pack.iv)},cle,b(pack.data))));
+  for(const src of [t.livres,t.appli]){const s=document.createElement("script");s.textContent=src;document.body.appendChild(s);}
+  localStorage.setItem("pepite-code",code);document.getElementById("verrou").remove();
+}
+const essai=async c=>{try{await ouvrir(c);return true}catch(e){return false}};
+const garde=localStorage.getItem("pepite-code");
+if(garde&&await essai(garde))return;
+const ok=async()=>{document.getElementById("v-msg").textContent="…";if(!await essai(document.getElementById("v-code").value.trim()))document.getElementById("v-msg").textContent="Code incorrect";};
+document.getElementById("v-ok").onclick=ok;document.getElementById("v-code").onkeydown=e=>{if(e.key==="Enter")ok()};
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
