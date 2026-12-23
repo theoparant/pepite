@@ -33,6 +33,9 @@ h2{font-size:19px;letter-spacing:-.01em;font-weight:650;margin:28px 0 12px}
 
 /* couverture typographique */
 .couv{width:84px;height:124px;border-radius:4px 8px 8px 4px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 4px 0 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.18);overflow:hidden}
+.couv{position:relative}
+.couv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.couv img.ok{opacity:1}
 .couv b{font-size:12.5px;line-height:1.05;hyphens:auto;-webkit-hyphens:auto;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
 .couv i{font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .couv.grande{width:110px;height:162px;padding:13px 11px}
